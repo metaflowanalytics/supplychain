@@ -515,14 +515,14 @@
           <li>
             <span class="num" aria-hidden="true">01</span>
             <h3>Sign up</h3>
-            <p>Create your company account, with a Sandbox project for testing and a Live project for your real plans.</p>
+            <p>Create your company account. You start in a Sandbox, and move to Production when you promote your first scenario.</p>
           </li>
           <li>
             <span class="num" aria-hidden="true">02</span>
             <h3>Set up your business</h3>
             <div class="body">
-              <p>Answer questions about your business, once. Your answers live on one Business Setup page, with six tabs:</p>
-              <p class="tabs"><span>Company</span><span>Network</span><span>Suppliers</span><span>Goals and limits</span><span>Forecast</span><span>Data sources</span></p>
+              <p>Answer questions about your business, once. Your answers live on one Business Setup page, with seven tabs:</p>
+              <p class="tabs"><span>Company</span><span>Network</span><span>Suppliers</span><span>Goals and limits</span><span>Forecast</span><span>Data sources</span><span>Scenarios</span></p>
             </div>
           </li>
           <li>
@@ -538,12 +538,12 @@
           <li>
             <span class="num" aria-hidden="true">05</span>
             <h3>Review and order</h3>
-            <p>You see only the lines that need you. Sign off, and the orders are written into your ERP.</p>
+            <p>You see only the lines that need you. Sign off, and the orders go into Oracle NetSuite or SAP S/4HANA Cloud, or into one order file for any other system.</p>
           </li>
           <li>
             <span class="num" aria-hidden="true">06</span>
             <h3>Measure</h3>
-            <p>See how forecasts and plans did against what really sold, with the money freed and the lost sales recovered.</p>
+            <p>See how forecasts and plans did against what really sold, with the money freed, the lost sales recovered, and each supplier&#8217;s on-time delivery and real lead times.</p>
           </li>
         </ol>
       </div>
@@ -580,17 +580,18 @@
 
     <section class="band" id="ask" aria-labelledby="ask-title">
       <div class="wrap">
-        <p class="label">Ask MetaFlow</p>
+        <p class="label">IQ, your planning agent</p>
         <h2 class="serif" id="ask-title">An assistant that works <em>beside your planner.</em></h2>
-        <p class="intro">Ask a question in your own words, on any screen. Ask MetaFlow answers from your own data, and helps you act on the answer.</p>
+        <p class="intro">Ask IQ a question in your own words, on any screen. It answers from your own data and helps you act on the answer. MetaFlow IQ makes every number; IQ never invents one.</p>
         <div class="ask">
           <ul class="ask-points">
             <li><strong>Answers from your data</strong>Every answer comes from your own plans, stock and sales, and shows where it came from.</li>
-            <li><strong>Acts only when you confirm</strong>Ask it to run a what-if, change a line or start a plan. Nothing happens until you say yes.</li>
+            <li><strong>Acts only when you confirm</strong>Ask it to try a scenario, change a line or start a plan. Nothing happens until you say yes.</li>
             <li><strong>Stays inside MetaFlow IQ</strong>It works within your role, never touches your own systems, and every action is logged.</li>
+            <li><strong>You choose how much it does</strong>IQ can only explain, prepare each decision for you, or decide routine lines and tell you. Your admin sets the limit, and IQ steps back when its results slip.</li>
           </ul>
-          <div class="plan chat" role="group" aria-label="Example conversation with Ask MetaFlow">
-            <p class="plan-head"><span>Ask MetaFlow</span><span>Example</span></p>
+          <div class="plan chat" role="group" aria-label="Example conversation with Ask IQ">
+            <p class="plan-head"><span>Ask IQ</span><span>Example</span></p>
             <div class="chat-body">
               <p class="msg you">Why are we buying 240 Trail Tents for Warehouse B?</p>
               <div class="msg bot">
@@ -599,8 +600,8 @@
               </div>
               <p class="msg you">What if the supplier is two weeks late?</p>
               <div class="msg bot">
-                <p>I can run that what-if on this week's plan. Shall I run it?</p>
-                <div class="acts" aria-hidden="true"><span class="on">Run it</span><span>Cancel</span></div>
+                <p>I can try that as a scenario on this week's plan. Shall I?</p>
+                <div class="acts" aria-hidden="true"><span class="on">Try it</span><span>Cancel</span></div>
               </div>
             </div>
           </div>
@@ -619,6 +620,7 @@
               <li>The best forecasting method chosen for each item</li>
               <li>Sold-out days are not counted as zero demand</li>
               <li>New, seasonal and ending items, holidays and events</li>
+              <li>Use your own forecast, or adjust ours for any item</li>
             </ul>
           </div>
           <div class="pillar">
@@ -626,15 +628,17 @@
             <ul>
               <li>Warehouses and stores in one plan, within your pack sizes, minimums, budgets and storage</li>
               <li>Multi&#8209;echelon inventory optimization (MEIO): safety stock balanced across warehouses and stores</li>
+              <li>Full pallets, layers and supplier price breaks</li>
               <li>Surplus stock moved to where it sells</li>
             </ul>
           </div>
           <div class="pillar">
             <h3 class="serif">Planner tools</h3>
             <ul>
-              <li>Try a what-if before you commit</li>
+              <li>Up to five scenarios, compared with your plan; promote the one you want</li>
+              <li>Advice on open orders: bring forward or cancel</li>
+              <li>Planned orders for the next 12 weeks, to share with suppliers</li>
               <li>Alerts when a plan is ready or data is late</li>
-              <li>Adjust a forecast for any item and re-plan</li>
             </ul>
           </div>
           <div class="pillar">
@@ -672,10 +676,10 @@
 
         <p class="label trust-label">Trust and control</p>
         <ul class="trust">
-          <li><strong>Your data stays yours</strong>MetaFlow IQ reads your files and never changes them.</li>
+          <li><strong>Your data stays yours</strong>MetaFlow IQ reads your files and never changes them. No AI model is trained on your data, and it is never used for another customer.</li>
           <li><strong>Tenant isolation</strong>Each customer is a separate tenant, with data logically isolated from every other.</li>
           <li><strong>You sign off</strong>The only thing MetaFlow IQ writes to your systems is the orders a planner has signed off.</li>
-          <li><strong>On the record</strong>Every decision is logged with who made it and why.</li>
+          <li><strong>On the record</strong>Every decision has a receipt: who made it, a person or IQ, and why.</li>
         </ul>
       </div>
     </section>
