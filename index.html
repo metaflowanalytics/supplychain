@@ -191,6 +191,10 @@
     }
 
     .band h2 em { color: var(--orange); }
+    @media (min-width: 901px) {
+      #idea-title { max-width: none; white-space: nowrap; font-size: min(64px, calc((100vw - 48px) / 18.4)); }
+      #vision-title { max-width: none; text-wrap: balance; font-size: min(72px, calc((100vw - 48px) / 16.6)); }
+    }
     @media (min-width: 901px) { #week-title, #ask-title { max-width: none; white-space: nowrap; font-size: clamp(40px, 4.7vw, 60px); } }
 
     .band .intro { margin-top: 22px; max-width: none; font-size: 19px; color: var(--muted); text-wrap: balance; }
@@ -493,8 +497,8 @@
         <p class="label">The idea</p>
         <h2 class="serif" id="vision-title">The <em>least total stock</em> that meets your service targets, on the network you already have.</h2>
         <p class="intro">
-          MetaFlow IQ plans your suppliers, distribution centers, warehouses and stores as one network, not
-          one location at a time.
+          MetaFlow IQ plans your whole supply chain, from suppliers to distribution centers, warehouses and
+          stores, as one network, not one location at a time.
         </p>
         <p class="facts-label">Who it is for</p>
         <ul class="facts">
@@ -528,7 +532,7 @@
           <li>
             <span class="num" aria-hidden="true">03</span>
             <h3>Data arrives</h3>
-            <p>Your systems drop the files they already export into a cloud folder. Every file is checked before it loads.</p>
+            <p>Your systems drop the files they already export into a cloud folder, and files kept by hand are uploaded. Every file is checked before it loads.</p>
           </li>
           <li>
             <span class="num" aria-hidden="true">04</span>
@@ -586,9 +590,9 @@
         <div class="ask">
           <ul class="ask-points">
             <li><strong>Answers from your data</strong>Every answer comes from your own plans, stock and sales, and shows where it came from.</li>
-            <li><strong>Acts only when you confirm</strong>Ask it to try a scenario, change a line or start a plan. Nothing happens until you say yes.</li>
-            <li><strong>Stays inside MetaFlow IQ</strong>It works within your role, never touches your own systems, and every action is logged.</li>
-            <li><strong>You choose how much it does</strong>IQ can only explain, prepare each decision for you, or decide routine lines and tell you. Your admin sets the limit, and IQ steps back when its results slip.</li>
+            <li><strong>Asks before it acts</strong>Ask it to try a scenario or start a plan, and it waits for your yes. It never changes a setting or deletes data on its own.</li>
+            <li><strong>Stays inside MetaFlow IQ</strong>It works within your role, and every action is logged. Outside MetaFlow IQ, the only thing it can do is send orders to your ERP as drafts, if you allow it.</li>
+            <li><strong>You choose how much it does</strong>Four levels: explain, prepare each decision for you, decide routine lines and tell you, or also send routine orders to your ERP as drafts. Your admin sets the highest level and the limits, each planner picks a level up to it, and IQ steps down when its results slip.</li>
           </ul>
           <div class="plan chat" role="group" aria-label="Example conversation with Ask IQ">
             <p class="plan-head"><span>Ask IQ</span><span>Example</span></p>
@@ -645,7 +649,7 @@
             <h3 class="serif">Hosting and security</h3>
             <ul>
               <li>Hosted on Microsoft Azure, with a choice of data region</li>
-              <li>Single sign-on for your team</li>
+              <li>Single sign-on and two-step sign-in for your team</li>
               <li>Export or delete your data at any time</li>
             </ul>
           </div>
@@ -678,7 +682,7 @@
         <ul class="trust">
           <li><strong>Your data stays yours</strong>MetaFlow IQ reads your files and never changes them. No AI model is trained on your data, and it is never used for another customer.</li>
           <li><strong>Tenant isolation</strong>Each customer is a separate tenant, with data logically isolated from every other.</li>
-          <li><strong>You sign off</strong>The only thing MetaFlow IQ writes to your systems is the orders a planner has signed off.</li>
+          <li><strong>Orders only</strong>The only thing MetaFlow IQ writes to your systems is signed-off orders.</li>
           <li><strong>On the record</strong>Every decision has a receipt: who made it, a person or IQ, and why.</li>
         </ul>
       </div>
