@@ -89,9 +89,53 @@
     .brand strong { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
     .brand strong span { color: var(--orange-ink); }
 
-    .nav { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--muted); }
+    .nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--muted); }
     .nav a { text-decoration: none; }
     .nav a:hover { color: var(--ink); }
+    .nav-item { position: relative; }
+    .nav-top { display: inline-flex; align-items: center; gap: 6px; padding: 22px 0; white-space: nowrap; }
+    .caret { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+    .sub {
+      position: absolute; top: calc(100% - 8px); left: -18px; min-width: 220px;
+      display: flex; flex-direction: column; padding: 8px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 18px 40px -24px rgba(11, 31, 58, 0.35);
+      opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+    }
+    .sub a { padding: 9px 12px; border-radius: 9px; color: var(--ink); white-space: nowrap; }
+    .sub a:hover { background: var(--paper); color: var(--orange-ink); }
+    .nav-item:hover .sub, .nav-item:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
+    .nav-item:hover .nav-top, .nav-item:focus-within .nav-top { color: var(--ink); }
+    [id] { scroll-margin-top: 90px; }
+
+    .mnav { display: none; position: relative; }
+    .mnav summary { list-style: none; cursor: pointer; padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+    .mnav summary::-webkit-details-marker { display: none; }
+    .mpanel {
+      position: absolute; right: 0; top: calc(100% + 10px); width: min(300px, calc(100vw - 32px));
+      max-height: calc(100vh - 100px); overflow-y: auto;
+      display: flex; flex-direction: column; padding: 10px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: 0 18px 40px -24px rgba(11, 31, 58, 0.35);
+    }
+    .mpanel a { padding: 9px 12px; border-radius: 9px; text-decoration: none; color: var(--ink); }
+    .mpanel a:hover { background: var(--paper); }
+    .m-group { padding: 12px 12px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-ink); }
+    .m-group:first-child { padding-top: 4px; }
+    .mpanel .m-demo { display: none; margin-top: 8px; color: var(--white); background: var(--ink); text-align: center; font-weight: 600; border-radius: 999px; }
+    .mpanel .m-demo:hover { background: var(--orange-ink); }
+
+    @media (max-width: 1100px) {
+      .nav { display: none; }
+      .header .btn.small { margin-left: auto; }
+      .mnav { display: block; }
+    }
+    @media (max-width: 520px) {
+      .header .wrap { gap: 12px; }
+      .header .btn.small { display: none; }
+      .mnav { margin-left: auto; }
+      .mpanel .m-demo { display: block; }
+    }
 
     .btn {
       display: inline-flex;
@@ -370,6 +414,7 @@
       html { scroll-behavior: auto; }
       .net .flow { animation: none; }
       .btn { transition: none; }
+      .sub { transition: none; }
     }
   </style>
 </head>
@@ -382,12 +427,63 @@
         <strong>MetaFlow <span>IQ</span></strong>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#idea">The idea</a>
-        <a href="#week">The workflow</a>
-        <a href="#platform">The platform</a>
-        <a href="#scope">Integration</a>
+        <div class="nav-item">
+          <a class="nav-top" href="#problem">Why MetaFlow IQ<span class="caret" aria-hidden="true"></span></a>
+          <div class="sub">
+            <a href="#problem">The problem</a>
+            <a href="#idea">The idea</a>
+            <a href="#who">Who it is for</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-top" href="#week">How it works<span class="caret" aria-hidden="true"></span></a>
+          <div class="sub">
+            <a href="#week">The workflow</a>
+            <a href="#lines">The replenishment plan</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-top" href="#ask">IQ</a></div>
+        <div class="nav-item">
+          <a class="nav-top" href="#platform">The platform<span class="caret" aria-hidden="true"></span></a>
+          <div class="sub">
+            <a href="#forecasting">Forecasting</a>
+            <a href="#network">Network planning</a>
+            <a href="#tools">Planner tools</a>
+            <a href="#security">Hosting and security</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-top" href="#scope">Integration<span class="caret" aria-hidden="true"></span></a>
+          <div class="sub">
+            <a href="#scope">Your systems</a>
+            <a href="#trust">Trust and control</a>
+          </div>
+        </div>
       </nav>
       <a class="btn small" href="#demo">Book a demo</a>
+      <details class="mnav">
+        <summary aria-label="Menu">Menu</summary>
+        <nav class="mpanel" aria-label="Menu">
+          <p class="m-group">Why MetaFlow IQ</p>
+          <a href="#problem">The problem</a>
+          <a href="#idea">The idea</a>
+          <a href="#who">Who it is for</a>
+          <p class="m-group">How it works</p>
+          <a href="#week">The workflow</a>
+          <a href="#lines">The replenishment plan</a>
+          <p class="m-group">IQ</p>
+          <a href="#ask">Ask IQ, your planning agent</a>
+          <p class="m-group">The platform</p>
+          <a href="#forecasting">Forecasting</a>
+          <a href="#network">Network planning</a>
+          <a href="#tools">Planner tools</a>
+          <a href="#security">Hosting and security</a>
+          <p class="m-group">Integration</p>
+          <a href="#scope">Your systems</a>
+          <a href="#trust">Trust and control</a>
+          <a class="m-demo" href="#demo">Book a demo</a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -500,7 +596,7 @@
           MetaFlow IQ plans your whole supply chain, from suppliers to distribution centers, warehouses and
           stores, as one network, not one location at a time.
         </p>
-        <p class="facts-label">Who it is for</p>
+        <p class="facts-label" id="who">Who it is for</p>
         <ul class="facts">
           <li>Mid-size and large companies</li>
           <li>Tens of thousands of SKUs</li>
@@ -525,19 +621,19 @@
             <span class="num" aria-hidden="true">02</span>
             <h3>Set up your business</h3>
             <div class="body">
-              <p>Answer questions about your business, once. Your answers live on one Business Setup page, with seven tabs:</p>
+              <p>Answer questions about your business once. MetaFlow IQ turns your answers into file templates that match the exports you already have, so your team sends what it already has. Everything lives on one Business Setup page, with seven tabs:</p>
               <p class="tabs"><span>Company</span><span>Network</span><span>Suppliers</span><span>Goals and limits</span><span>Forecast</span><span>Data sources</span><span>Scenarios</span></p>
             </div>
           </li>
           <li>
             <span class="num" aria-hidden="true">03</span>
             <h3>Data arrives</h3>
-            <p>Your systems drop the files they already export into a cloud folder, and files kept by hand are uploaded. Every file is checked before it loads.</p>
+            <p>Only complete, correct data reaches your plan. Every file is checked as it arrives, and if something is wrong, you get one clear sentence on what to fix.</p>
           </li>
           <li>
             <span class="num" aria-hidden="true">04</span>
             <h3>MetaFlow IQ plans</h3>
-            <p>A forecast for every item at every place it sells, then one replenishment plan for the whole network, daily or weekly.</p>
+            <p>MetaFlow IQ forecasts every item at every place it sells. It then builds one replenishment plan for the whole network, daily or weekly, using only data that passed the checks.</p>
           </li>
           <li>
             <span class="num" aria-hidden="true">05</span>
@@ -563,7 +659,7 @@
           <div class="line">
             <span class="tag buy">Buy</span>
             <div class="what"><strong>240 units</strong> of Trail Tent 2P for Warehouse B</div>
-            <p class="why">Store demand is rising, and the supplier is running a week late.</p>
+            <p class="why">Store demand is rising, and the supplier is running a week late. With this order, the chance of running out drops to 3%.</p>
             <div class="acts" aria-hidden="true"><span class="on">Keep</span><span>Change</span><span>Skip</span></div>
           </div>
           <div class="line">
@@ -618,7 +714,7 @@
         <p class="label">The platform</p>
         <h2 class="serif" id="platform-title">Everything a network needs.</h2>
         <div class="pillars">
-          <div class="pillar">
+          <div class="pillar" id="forecasting">
             <h3 class="serif">Forecasting</h3>
             <ul>
               <li>The best forecasting method chosen for each item</li>
@@ -627,7 +723,7 @@
               <li>Use your own forecast, or adjust ours for any item</li>
             </ul>
           </div>
-          <div class="pillar">
+          <div class="pillar" id="network">
             <h3 class="serif">Network planning</h3>
             <ul>
               <li>Warehouses and stores in one plan, within your pack sizes, minimums, budgets and storage</li>
@@ -636,16 +732,17 @@
               <li>Surplus stock moved to where it sells</li>
             </ul>
           </div>
-          <div class="pillar">
+          <div class="pillar" id="tools">
             <h3 class="serif">Planner tools</h3>
             <ul>
-              <li>Up to five scenarios, compared with your plan; promote the one you want</li>
+              <li>Test a change before you make it. Try up to five scenarios, such as higher demand, a tighter budget or a slower supplier, and promote the one that works best.</li>
+              <li>See the value before you switch. Replay shows how MetaFlow IQ would have done against your current min and max, using your own past sales.</li>
               <li>Advice on open orders: bring forward or cancel</li>
               <li>Planned orders for the next 12 weeks, to share with suppliers</li>
               <li>Alerts when a plan is ready or data is late</li>
             </ul>
           </div>
-          <div class="pillar">
+          <div class="pillar" id="security">
             <h3 class="serif">Hosting and security</h3>
             <ul>
               <li>Hosted on Microsoft Azure, with a choice of data region</li>
@@ -678,7 +775,7 @@
           </div>
         </div>
 
-        <p class="label trust-label">Trust and control</p>
+        <p class="label trust-label" id="trust">Trust and control</p>
         <ul class="trust">
           <li><strong>Your data stays yours</strong>MetaFlow IQ reads your files and never changes them. No AI model is trained on your data, and it is never used for another customer.</li>
           <li><strong>Tenant isolation</strong>Each customer is a separate tenant, with data logically isolated from every other.</li>
@@ -712,5 +809,10 @@
       </div>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.mpanel a').forEach(function (a) {
+      a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
+    });
+  </script>
 </body>
 </html>
