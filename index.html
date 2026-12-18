@@ -46,18 +46,17 @@ p { margin: 0; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 60; background: #fff; color: var(--ink); padding: 8px 12px; }
 
-.band { padding: clamp(88px, 11vw, 160px) var(--pad); }
+.band { padding: clamp(72px, 8vw, 120px) var(--pad); }
 .band.ink { background: var(--ink); color: var(--on-ink); }
 .wrap { max-width: 1320px; margin: 0 auto; }
-.head { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .86; font-size: clamp(52px, 8.4vw, 132px); margin: 0; color: var(--ink); text-wrap: balance; }
+.head { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .86; font-size: clamp(40px, 6.3vw, 99px); margin: 0; color: var(--ink); text-wrap: balance; }
 .ink .head { color: #fff; }
 .lede { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.42; color: var(--ink); max-width: 30em; }
 .ink .lede { color: #fff; }
 .xtop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; }
 .xtop > .head { grid-column: 1 / -1; }
 .xtop > :not(.head) { grid-column: 2; }
-.fitblock { margin: 0; font-family: var(--stencil); font-weight: 900; text-transform: uppercase; line-height: .9; }
-.fitblock .fit { display: block; white-space: nowrap; width: max-content; font-size: 13vw; }
+.head.big span { display: block; }
 
 .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; border: 2px solid transparent; border-radius: 2px; cursor: pointer; }
 .btn.signal { background: var(--signal); color: var(--ink); }
@@ -85,13 +84,12 @@ p { margin: 0; }
 .mnav .panel a.btn { margin-top: 8px; border: 0; color: var(--ink); justify-content: center; }
 
 /* Hero */
-.hero { min-height: 100vh; min-height: 100svh; padding: 104px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: var(--ink); color: var(--on-ink); overflow: hidden; }
+.hero { padding: clamp(140px, 16vh, 200px) var(--pad) clamp(56px, 7vw, 96px); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 64px); background: var(--ink); color: var(--on-ink); overflow: hidden; }
 .hero > * { max-width: 1320px; width: 100%; margin: 0 auto; }
 .hero .cat { font-size: clamp(18px, 1.6vw, 22px); color: #fff; }
 .hero .cat::before { content: ""; display: inline-block; width: 28px; height: 4px; background: var(--signal); vertical-align: middle; margin-right: 12px; transform: translateY(-2px); }
 .hero h1 { color: #fff; }
 .hero h1 .two { color: var(--signal); }
-.hero h1 .n { display: none; }
 .hero-foot { border-top: 2px solid var(--ink-line); padding-top: 28px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 64px; align-items: start; }
 .hero-foot .lede { color: var(--on-ink); font-size: clamp(18px, 1.5vw, 22px); }
 .hero-foot .lede strong { color: #fff; font-weight: 600; }
@@ -108,16 +106,15 @@ p { margin: 0; }
 
 /* The silo tax */
 .stack { display: grid; gap: 40px; }
-.stack .fitblock { color: #fff; }
-.stack .fitblock .fit:nth-child(2) { color: #5f7596; }
-.stack .fitblock .fit:nth-child(3) { color: var(--signal); }
+.stack .head span:nth-child(2) { color: #5f7596; }
+.stack .head span:nth-child(3) { color: var(--signal); }
 .stack .after { font-size: clamp(20px, 1.9vw, 26px); color: #fff; max-width: 32em; }
 .stack .after::before { content: ""; display: block; width: 72px; height: 4px; background: var(--signal); margin-bottom: 20px; }
 
 /* What sets it apart */
 .caps { margin-top: clamp(48px, 6vw, 88px); border-top: 3px solid var(--ink); }
 .cap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 72px; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--rule); align-items: start; }
-.cap h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 68px); line-height: .9; color: var(--ink); }
+.cap h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 3.3vw, 51px); line-height: .92; color: var(--ink); }
 .cap p { font-size: clamp(17px, 1.4vw, 20px); padding-top: 6px; }
 .cap p b { color: var(--ink); font-weight: 600; }
 .cap.lead h3 { color: var(--signal-ink); }
@@ -127,12 +124,12 @@ p { margin: 0; }
 .line { border-top: 3px solid #fff; padding-top: 18px; display: grid; gap: 10px; }
 .line .tag { font-size: 14px; color: var(--steel); }
 .line .what { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
-.line .act { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 34px; line-height: 1; color: var(--signal); }
+.line .act { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 27px; line-height: 1; color: var(--signal); }
 .line .what span:last-child { color: #fff; font-size: 19px; font-weight: 600; }
 .line .why { font-size: 17px; }
 .line .why::before { content: "Why: "; color: #fff; font-weight: 600; }
 .levels { border-top: 3px solid #fff; padding-top: 18px; }
-.levels h3 { margin: 0 0 16px; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 2.6vw, 38px); line-height: .95; color: #fff; }
+.levels h3 { margin: 0 0 16px; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(24px, 2.1vw, 30px); line-height: .95; color: #fff; }
 .dial { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ink-line); }
 .dial button { appearance: none; border: 0; border-right: 1px solid var(--ink-line); background: transparent; color: var(--on-ink); padding: 12px 10px; text-align: left; cursor: pointer; font: inherit; }
 .dial button:last-child { border-right: 0; }
@@ -147,14 +144,14 @@ p { margin: 0; }
 .steps li { padding: 22px 20px 26px 0; border-right: 1px solid var(--rule); display: grid; gap: 10px; align-content: start; }
 .steps li + li { padding-left: 20px; }
 .steps li:last-child { border-right: 0; }
-.steps .n { font-family: var(--stencil); font-weight: 900; font-size: clamp(48px, 4.6vw, 72px); line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--signal-ink); }
-.steps h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(24px, 1.9vw, 28px); line-height: .95; color: var(--ink); }
+.steps .n { font-family: var(--stencil); font-weight: 900; font-size: clamp(38px, 3.6vw, 56px); line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--signal-ink); }
+.steps h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(20px, 1.5vw, 22px); line-height: .95; color: var(--ink); }
 .steps p { font-size: 16px; }
 
 /* Keep your systems */
 .pipe { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr); border-top: 3px solid #fff; border-bottom: 1px solid var(--ink-line); }
 .pipe > div:not(.arw) { padding: 26px 0; }
-.pipe b { display: block; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 56px); line-height: .9; color: #fff; }
+.pipe b { display: block; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 2.8vw, 42px); line-height: .92; color: #fff; }
 .pipe .mid b { color: var(--signal); }
 .pipe span { display: block; margin-top: 10px; font-size: 16px; }
 .arw { position: relative; }
@@ -165,8 +162,8 @@ p { margin: 0; }
 .safe li b { display: block; color: #fff; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
 
 /* Closing */
-.close { background: var(--signal); color: var(--ink); padding: clamp(80px, 11vw, 160px) var(--pad); }
-.close .fitblock { color: var(--ink); }
+.close { background: var(--signal); color: var(--ink); padding: clamp(72px, 8vw, 120px) var(--pad); }
+.close .head { color: var(--ink); }
 .close-foot { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; border-top: 3px solid var(--ink); padding-top: 28px; }
 .close-foot p { font-size: clamp(18px, 1.6vw, 22px); color: var(--ink); max-width: 32em; }
 .close-foot .acts { display: grid; gap: 10px; justify-items: end; }
@@ -191,8 +188,6 @@ footer a { color: #fff; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; }
-  .hero h1 .w { display: none; }
-  .hero h1 .n { display: block; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .steps li, .steps li + li, .steps li:nth-child(4) { padding: 20px 0; border-right: 0; border-top: 0; border-bottom: 1px solid var(--rule); grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; }
   .steps .n { grid-row: span 2; }
@@ -232,7 +227,7 @@ footer a { color: #fff; }
 <main>
 <section class="hero" id="top">
   <p class="cat">Replenishment planning for your whole network</p>
-  <h1 class="fitblock" data-fitgroup="hero" aria-label="One network. One plan."><span class="fit w" aria-hidden="true">One network.</span><span class="fit w two" aria-hidden="true">One plan.</span><span class="fit n" aria-hidden="true">One</span><span class="fit n" aria-hidden="true">network.</span><span class="fit n two" aria-hidden="true">One</span><span class="fit n two" aria-hidden="true">plan.</span></h1>
+  <h1 class="head big"><span>One network.</span> <span class="two">One plan.</span></h1>
   <div class="hero-foot">
     <p class="lede">MetaFlow IQ plans stock across every warehouse and store as one network, to meet your service targets with the least total stock. <strong>Less cash tied up in stock. Fewer empty shelves.</strong></p>
     <div class="hero-act">
@@ -248,7 +243,7 @@ footer a { color: #fff; }
 
 <section class="band ink" id="why" aria-label="The silo tax">
   <div class="wrap stack">
-    <p class="fitblock" data-fitgroup="each"><span class="fit">Empty shelf.</span><span class="fit">Full warehouse.</span><span class="fit">Same week.</span></p>
+    <p class="head big"><span>Empty shelf.</span> <span>Full warehouse.</span> <span>Same week.</span></p>
     <p class="after">That is the silo tax: what every network pays when each location plans alone. MetaFlow IQ is built to end it.</p>
   </div>
 </section>
@@ -260,10 +255,12 @@ footer a { color: #fff; }
       <p class="lede">Built for mid-size and large companies in retail and consumer goods, with tens of thousands of SKUs across many warehouses and stores.</p>
     </div>
     <div class="caps">
-      <div class="cap lead"><h3>One plan for the whole network</h3><p>Suppliers, distribution centers, warehouses and stores are planned together, with safety stock balanced across every level. This is <b>multi-echelon inventory optimization (MEIO)</b>: the least total stock that meets your service targets.</p></div>
-      <div class="cap"><h3>Only clean data gets in</h3><p>Send the files you already have. Every file is checked as it arrives, and if something is wrong, you get one clear sentence on what to fix.</p></div>
+      <div class="cap lead"><h3>One plan for the whole network</h3><p>Suppliers, distribution centers, warehouses and stores are planned together, within every limit you set, with safety stock balanced across every level. This is <b>multi-echelon inventory optimization (MEIO)</b>: the least total stock that meets your service targets.</p></div>
+      <div class="cap"><h3>A forecast for every item, everywhere it sells</h3><p>The best method is chosen for each item, with seasons, promotions and events. Sold-out days are not counted as zero demand, so a stockout does not drag the forecast down.</p></div>
+      <div class="cap"><h3>A planning agent beside your planner</h3><p><b>IQ</b> explains every line, answers in your own words, and acts only within the limits you set. <a href="#iq">Meet IQ</a></p></div>
       <div class="cap"><h3>Test a change before you make it</h3><p>Try up to five scenarios, such as higher demand, a tighter budget or a slower supplier, and promote the one that works best.</p></div>
-      <div class="cap"><h3>A planning agent beside your planner</h3><p><b>IQ</b> explains every line, answers in your own words and acts only when you say so. <a href="#iq">Meet IQ</a></p></div>
+      <div class="cap"><h3>Only clean data gets in</h3><p>Send the files you already have. Every file is checked as it arrives, and if something is wrong, you get one clear sentence on what to fix.</p></div>
+      <div class="cap"><h3>Works with the way you plan today</h3><p>See safety stock, reorder point, and min and max for every item, and download them as a settings file for your ERP.</p></div>
     </div>
   </div>
 </section>
@@ -329,7 +326,7 @@ footer a { color: #fff; }
 
 <section class="close" id="demo" aria-labelledby="demo-h">
   <div class="wrap">
-    <h2 class="fitblock" id="demo-h" data-fitgroup="each"><span class="fit">See your network</span><span class="fit">in one plan.</span></h2>
+    <h2 class="head big" id="demo-h">See your network in one plan.</h2>
     <div class="close-foot">
       <p>We’ll walk you through a week on our demo business, then look at how your own network would fit.</p>
       <div class="acts"><a class="btn navy" href="mailto:info@metaflowiq.com?subject=MetaFlow%20IQ%20demo&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20see%20a%20demo%20of%20MetaFlow%20IQ.%0A%0ACompany%3A%0ANumber%20of%20warehouses%20and%20stores%3A%0AGood%20days%20and%20times%3A%0A%0AThank%20you">Book a demo</a><a href="mailto:info@metaflowiq.com">info@metaflowiq.com</a></div>
@@ -349,27 +346,6 @@ footer a { color: #fff; }
 
 <script>
 (function () {
-  function fit() {
-    document.querySelectorAll('[data-fitgroup]').forEach(function (block) {
-      var lines = Array.prototype.filter.call(block.querySelectorAll('.fit'), function (l) { return l.offsetParent !== null; });
-      var W = block.clientWidth;
-      if (!W || !lines.length) return;
-      var hero = block.getAttribute('data-fitgroup') === 'hero', sizes = [];
-      lines.forEach(function (l) { l.style.fontSize = '100px'; sizes.push(100 * W / l.getBoundingClientRect().width); });
-      var cap = hero ? (window.innerHeight * 0.5) / (lines.length * 0.9) : window.innerHeight * 0.22;
-      if (hero) {
-        var s = Math.min(Math.min.apply(null, sizes), cap);
-        lines.forEach(function (l) { l.style.fontSize = s.toFixed(1) + 'px'; });
-      } else {
-        lines.forEach(function (l, i) { l.style.fontSize = Math.min(sizes[i], cap).toFixed(1) + 'px'; });
-      }
-    });
-  }
-  var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  fit();
-
   /* Header turns solid once the hero is behind it */
   var hdr = document.getElementById('hdr'), hero = document.getElementById('top');
   function solid() { hdr.classList.toggle('solid', hero.getBoundingClientRect().bottom < 80); }
@@ -393,7 +369,7 @@ footer a { color: #fff; }
   /* Ask IQ: a fixed set of answers that never guesses */
   var names = { why: 'the silo tax', platform: 'what sets MetaFlow IQ apart', iq: 'IQ', how: 'how it works', trust: 'keep your systems', demo: 'book a demo' };
   var topics = [
-    ['platform', 'metaflow product software overview company meio multi echelon replenishment planning retail cpg consumer goods size customers customer who for network stock target targets service scenario scenarios what-if data files file quality check checks checked upload clean wrong error unique different apart'],
+    ['platform', 'forecast forecasting forecasts demand seasons promotions min max reorder point safety settings metaflow product software overview company meio multi echelon replenishment planning retail cpg consumer goods size customers customer who for network stock target targets service scenario scenarios what-if data files file quality check checks checked upload clean wrong error unique different apart'],
     ['why', 'why need problem benefit value cash shelves shelf stockout stockouts empty silo tax save saving less inventory overstock'],
     ['iq', 'iq ai agent assistant chat ask llm model autonomy autonomous level levels act acts automatic automatically itself own reason reasons explain line lines black box'],
     ['how', 'work works working steps step setup set up sign signup sandbox production business template templates start onboard onboarding daily weekly measure results'],
