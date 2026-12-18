@@ -53,9 +53,8 @@ p { margin: 0; }
 .ink .head { color: #fff; }
 .lede { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.42; color: var(--ink); max-width: 30em; }
 .ink .lede { color: #fff; }
-.xtop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; }
-.xtop > .head { grid-column: 1 / -1; }
-.xtop > :not(.head) { grid-column: 2; }
+.xtop { display: grid; gap: 24px; }
+.xtop > .lede { max-width: 40em; }
 .head.big span { display: block; }
 
 .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; font-family: var(--display); font-weight: 800; font-size: 21px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; border: 2px solid transparent; border-radius: 2px; cursor: pointer; }
@@ -84,16 +83,16 @@ p { margin: 0; }
 .mnav .panel a.btn { margin-top: 8px; border: 0; color: var(--ink); justify-content: center; }
 
 /* Hero */
-.hero { padding: clamp(140px, 16vh, 200px) var(--pad) clamp(56px, 7vw, 96px); display: flex; flex-direction: column; gap: clamp(36px, 5vw, 64px); background: var(--ink); color: var(--on-ink); overflow: hidden; }
+.hero { padding: clamp(128px, 15vh, 180px) var(--pad) clamp(64px, 7vw, 104px); display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 48px); background: var(--ink); color: var(--on-ink); overflow: hidden; }
 .hero > * { max-width: 1320px; width: 100%; margin: 0 auto; }
 .hero .cat { font-size: clamp(18px, 1.6vw, 22px); color: #fff; }
 .hero .cat::before { content: ""; display: inline-block; width: 28px; height: 4px; background: var(--signal); vertical-align: middle; margin-right: 12px; transform: translateY(-2px); }
 .hero h1 { color: #fff; }
 .hero h1 .two { color: var(--signal); }
-.hero-foot { border-top: 2px solid var(--ink-line); padding-top: 28px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px 64px; align-items: start; }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; }
 .hero-foot .lede { color: var(--on-ink); font-size: clamp(18px, 1.5vw, 22px); }
 .hero-foot .lede strong { color: #fff; font-weight: 600; }
-.hero-act { display: grid; gap: 14px; }
+.hero-act { display: grid; gap: 16px; border-left: 2px solid var(--ink-line); padding-left: clamp(24px, 3vw, 40px); }
 .ask { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 2px; padding: 6px 6px 6px 10px; box-shadow: 0 0 0 2px var(--signal); }
 .ask:focus-within { box-shadow: 0 0 0 3px var(--signal); }
 .iq { flex: none; width: 34px; height: 34px; display: grid; place-items: center; background: var(--signal); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .03em; border-radius: 2px; }
@@ -105,10 +104,11 @@ p { margin: 0; }
 .reply a { color: #fff; }
 
 /* The silo tax */
-.stack { display: grid; gap: 40px; }
+.stack { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 32px clamp(40px, 5vw, 80px); align-items: end; }
+.stack .head span { white-space: nowrap; }
 .stack .head span:nth-child(2) { color: #5f7596; }
 .stack .head span:nth-child(3) { color: var(--signal); }
-.stack .after { font-size: clamp(20px, 1.9vw, 26px); color: #fff; max-width: 32em; }
+.stack .after { font-size: clamp(20px, 1.9vw, 26px); color: #fff; max-width: 32em; padding-bottom: 8px; }
 .stack .after::before { content: ""; display: block; width: 72px; height: 4px; background: var(--signal); margin-bottom: 20px; }
 
 /* What sets it apart */
@@ -181,7 +181,9 @@ footer a { color: #fff; }
 @media (max-width: 1000px) {
   .menu, .top > .btn { display: none; }
   .mnav { display: block; }
-  .hero-foot, .xtop, .cap, .iq-body, .close-foot { grid-template-columns: minmax(0, 1fr); }
+  .hero-foot, .stack, .xtop, .cap, .iq-body, .close-foot { grid-template-columns: minmax(0, 1fr); }
+  .hero-act { border-left: 0; padding-left: 0; }
+  .stack .head span { white-space: normal; }
   .xtop > :not(.head) { grid-column: auto; }
   .safe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .close-foot .acts { justify-items: start; }
@@ -226,25 +228,25 @@ footer a { color: #fff; }
 
 <main>
 <section class="hero" id="top">
-  <p class="cat">Replenishment planning for your whole network</p>
-  <h1 class="head big"><span>One network.</span> <span class="two">One plan.</span></h1>
+  <p class="cat">MetaFlow IQ is replenishment planning software for your whole network.</p>
   <div class="hero-foot">
-    <p class="lede">MetaFlow IQ plans stock across every warehouse and store as one network, to meet your service targets with the least total stock. <strong>Less cash tied up in stock. Fewer empty shelves.</strong></p>
+    <h1 class="head big"><span>One network.</span> <span class="two">One plan.</span></h1>
     <div class="hero-act">
+    <p class="lede">It plans stock for every warehouse and store together, to meet your service targets with the least total stock. <strong>You tie up less cash in stock, and your shelves run empty less often.</strong></p>
       <form class="ask" id="ask" role="search" aria-label="Ask IQ about MetaFlow IQ">
         <span class="iq" aria-hidden="true">IQ</span>
         <input type="text" name="q" autocomplete="off" placeholder="Ask IQ anything" aria-label="Your question" />
         <button type="submit">Ask</button>
       </form>
-      <p class="reply" aria-live="polite">Try: why one plan? Can IQ place orders? Is our data safe?</p>
+      <p class="reply" aria-live="polite">For example, ask: Can IQ place orders? Is our data safe?</p>
     </div>
   </div>
 </section>
 
-<section class="band ink" id="why" aria-label="The silo tax">
+<section class="band ink" id="why" aria-label="Why one plan">
   <div class="wrap stack">
-    <p class="head big"><span>Empty shelf.</span> <span>Full warehouse.</span> <span>Same week.</span></p>
-    <p class="after">That is the silo tax: what every network pays when each location plans alone. MetaFlow IQ is built to end it.</p>
+    <p class="head big"><span>A store runs out.</span> <span>The warehouse is full.</span> <span>Both in the same week.</span></p>
+    <p class="after">This happens when each location plans its stock on its own. MetaFlow IQ plans them together, so the stock is where it sells.</p>
   </div>
 </section>
 
@@ -252,15 +254,15 @@ footer a { color: #fff; }
   <div class="wrap">
     <div class="xtop">
       <h2 class="head" id="plat-h">What sets MetaFlow IQ apart</h2>
-      <p class="lede">Built for mid-size and large companies in retail and consumer goods, with tens of thousands of SKUs across many warehouses and stores.</p>
+      <p class="lede">MetaFlow IQ is built for mid-size and large companies in retail and consumer goods, with tens of thousands of items across many warehouses and stores.</p>
     </div>
     <div class="caps">
-      <div class="cap lead"><h3>One plan for the whole network</h3><p>Suppliers, distribution centers, warehouses and stores are planned together, within every limit you set, with safety stock balanced across every level. This is <b>multi-echelon inventory optimization (MEIO)</b>: the least total stock that meets your service targets.</p></div>
-      <div class="cap"><h3>A forecast for every item, everywhere it sells</h3><p>The best method is chosen for each item, with seasons, promotions and events. Sold-out days are not counted as zero demand, so a stockout does not drag the forecast down.</p></div>
-      <div class="cap"><h3>A planning agent beside your planner</h3><p><b>IQ</b> explains every line, answers in your own words, and acts only within the limits you set. <a href="#iq">Meet IQ</a></p></div>
-      <div class="cap"><h3>Test a change before you make it</h3><p>Try up to five scenarios, such as higher demand, a tighter budget or a slower supplier, and promote the one that works best.</p></div>
-      <div class="cap"><h3>Only clean data gets in</h3><p>Send the files you already have. Every file is checked as it arrives, and if something is wrong, you get one clear sentence on what to fix.</p></div>
-      <div class="cap"><h3>Works with the way you plan today</h3><p>See safety stock, reorder point, and min and max for every item, and download them as a settings file for your ERP.</p></div>
+      <div class="cap lead"><h3>It plans your whole network as one</h3><p>MetaFlow IQ plans suppliers, distribution centers, warehouses and stores together, within every limit you set. It balances safety stock across every level, so the whole network holds the least stock that meets your service targets. This is called <b>multi-echelon inventory optimization (MEIO)</b>.</p></div>
+      <div class="cap"><h3>It forecasts every item at every store</h3><p>MetaFlow IQ picks the best forecasting method for each item, and it includes seasons, promotions and events. When an item sells out, those days do not count as zero sales, so the forecast does not drop.</p></div>
+      <div class="cap"><h3>IQ works beside your planner</h3><p><b>IQ</b> explains every line of the plan and answers questions in your own words. It acts only within the limits you set. <a href="#iq">Meet IQ</a></p></div>
+      <div class="cap"><h3>You can test a change before you make it</h3><p>Try up to five scenarios, such as higher demand, a tighter budget or a slower supplier. Then promote the one that works best.</p></div>
+      <div class="cap"><h3>Only clean data reaches your plan</h3><p>Send the files you already have. MetaFlow IQ checks every file as it arrives. If something is wrong, it tells you in one sentence what to fix.</p></div>
+      <div class="cap"><h3>It works with the way you plan today</h3><p>You see the safety stock, reorder point, and min and max for every item. You can download them as a settings file for your ERP.</p></div>
     </div>
   </div>
 </section>
@@ -273,7 +275,7 @@ footer a { color: #fff; }
     </div>
     <div class="iq-body">
       <div class="line">
-        <p class="tag">A line from this week’s plan (example)</p>
+        <p class="tag">Here is an example line from this week’s plan.</p>
         <p class="what"><span class="act">Buy</span><span>240 units of Trail Tent 2P for Warehouse B</span></p>
         <p class="why">Store demand is rising, and the supplier is running a week late. With this order, the chance of running out drops to 3%.</p>
       </div>
@@ -293,14 +295,14 @@ footer a { color: #fff; }
 
 <section class="band" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <h2 class="head" id="how-h">From your data to your orders</h2>
+    <h2 class="head" id="how-h">Six steps take you from your data to your orders</h2>
     <ol class="steps">
-      <li><span class="n" aria-hidden="true">01</span><h3>Sign up</h3><p>Start in a Sandbox. Move to Production when you promote your first scenario.</p></li>
-      <li><span class="n" aria-hidden="true">02</span><h3>Set up your business</h3><p>Answer questions once, and get file templates that match your exports.</p></li>
-      <li><span class="n" aria-hidden="true">03</span><h3>Data arrives</h3><p>Every file is checked. Only clean data reaches the plan.</p></li>
-      <li><span class="n" aria-hidden="true">04</span><h3>MetaFlow IQ plans</h3><p>One forecast and plan for the whole network, daily or weekly.</p></li>
-      <li><span class="n" aria-hidden="true">05</span><h3>Review and order</h3><p>Review only the lines that need you. Sign off, and orders go to your ERP.</p></li>
-      <li><span class="n" aria-hidden="true">06</span><h3>Measure</h3><p>See what really sold, the cash freed and the sales recovered.</p></li>
+      <li><span class="n" aria-hidden="true">01</span><h3>Sign up</h3><p>You start in a Sandbox, where you can test safely. You move to Production when you promote your first scenario.</p></li>
+      <li><span class="n" aria-hidden="true">02</span><h3>Set up your business</h3><p>You answer questions about your business once. MetaFlow IQ turns your answers into file templates that match your exports.</p></li>
+      <li><span class="n" aria-hidden="true">03</span><h3>Data arrives</h3><p>MetaFlow IQ checks every file as it arrives. Only clean data reaches your plan.</p></li>
+      <li><span class="n" aria-hidden="true">04</span><h3>MetaFlow IQ plans</h3><p>MetaFlow IQ forecasts demand and plans the whole network, daily or weekly.</p></li>
+      <li><span class="n" aria-hidden="true">05</span><h3>Review and order</h3><p>You review only the lines that need you. When you sign off, the orders go to your ERP.</p></li>
+      <li><span class="n" aria-hidden="true">06</span><h3>Measure</h3><p>You see what really sold, how much cash was freed and how many sales were recovered.</p></li>
     </ol>
   </div>
 </section>
@@ -309,17 +311,17 @@ footer a { color: #fff; }
   <div class="wrap">
     <h2 class="head" id="trust-h">Keep your systems. Add one plan.</h2>
     <div class="pipe">
-      <div><b>Files in</b><span>By upload, or from Amazon S3 or Azure Blob Storage</span></div>
+      <div><b>Files in</b><span>Your files come in by upload, or from Amazon S3 or Azure Blob Storage.</span></div>
       <div class="arw" aria-hidden="true"></div>
-      <div class="mid"><b>One plan</b><span>For the whole network</span></div>
+      <div class="mid"><b>One plan</b><span>MetaFlow IQ makes one plan for the whole network.</span></div>
       <div class="arw" aria-hidden="true"></div>
-      <div><b>Orders out</b><span>To Oracle NetSuite, SAP S/4HANA Cloud, or one order file</span></div>
+      <div><b>Orders out</b><span>Signed-off orders go to Oracle NetSuite, SAP S/4HANA Cloud, or one order file.</span></div>
     </div>
     <ul class="safe">
-      <li><b>Hosted on Microsoft Azure</b>With single sign-on and two-step sign-in.</li>
-      <li><b>Tenant isolation</b>Your data is logically isolated from every other customer’s.</li>
-      <li><b>Your data stays yours</b>No AI model is trained on it.</li>
-      <li><b>Orders only</b>The only thing written to your systems is signed-off orders.</li>
+      <li><b>It runs on Microsoft Azure.</b>Your team signs in with single sign-on and two-step sign-in.</li>
+      <li><b>Your data is kept separate.</b>Each customer is a separate tenant, with data logically isolated from every other.</li>
+      <li><b>Your data stays yours.</b>No AI model is trained on it.</li>
+      <li><b>Only orders go to your systems.</b>MetaFlow IQ writes nothing to your systems except signed-off orders.</li>
     </ul>
   </div>
 </section>
@@ -367,7 +369,7 @@ footer a { color: #fff; }
   current();
 
   /* Ask IQ: a fixed set of answers that never guesses */
-  var names = { why: 'the silo tax', platform: 'what sets MetaFlow IQ apart', iq: 'IQ', how: 'how it works', trust: 'keep your systems', demo: 'book a demo' };
+  var names = { why: 'why one plan', platform: 'what sets MetaFlow IQ apart', iq: 'IQ', how: 'how it works', trust: 'keep your systems', demo: 'book a demo' };
   var topics = [
     ['platform', 'forecast forecasting forecasts demand seasons promotions min max reorder point safety settings metaflow product software overview company meio multi echelon replenishment planning retail cpg consumer goods size customers customer who for network stock target targets service scenario scenarios what-if data files file quality check checks checked upload clean wrong error unique different apart'],
     ['why', 'why need problem benefit value cash shelves shelf stockout stockouts empty silo tax save saving less inventory overstock'],
